@@ -21,12 +21,12 @@ class GildedRoseTest {
     }
 
     @Test
-    @DisplayName("Decrese two times of the quality because SellIn minnor than zero")
-    void testDecreseTwoTimesBecauseSellInNegative() {
+    @DisplayName("Decrease two times of the quality because SellIn less than zero")
+    void testDecreaseTwoTimesBecauseSellInNegative() {
         Item[] items = new Item[] { new Item("foo", -1, 10) };
         GildedRose app = new GildedRose(items);
         app.updateQuality();
-        assertEquals(app.items[0].quality, 8);
+        assertEquals(8, app.items[0].quality);
     }
 
     @Test
@@ -35,7 +35,7 @@ class GildedRoseTest {
         Item[] items = new Item[] { new Item("Aged Brie", 10, 10) };
         GildedRose app = new GildedRose(items);
         app.updateQuality();
-        assertEquals(app.items[0].quality, 11);
+        assertEquals(11, app.items[0].quality);
     }
 
     @Test
@@ -44,7 +44,7 @@ class GildedRoseTest {
         Item[] items = new Item[] { new Item("Aged Brie", 10, 50) };
         GildedRose app = new GildedRose(items);
         app.updateQuality();
-        assertEquals(items[0].quality, 50);
+        assertEquals(50, items[0].quality);
     }
 
     @Test
@@ -53,22 +53,28 @@ class GildedRoseTest {
         Item[] items = new Item[] { new Item("Sulfuras, Hand of Ragnaros", 0, 10) };
         GildedRose app = new GildedRose(items);
         app.updateQuality();
-        assertEquals(items[0].quality, 10);
-        assertEquals(items[0].sellIn,0);
+        assertEquals(10, items[0].quality);
+        assertEquals(0, items[0].sellIn);
     }
 
 
     @ParameterizedTest
-    @DisplayName("Backstage Passes evolution when change paramethers")
+    @DisplayName("Backstage Passes evolution when change parameters")
     @CsvSource({
         "11, 10, 11",
         "4, 10, 13",
-        "-1, 10, 0"
+        "-1, 10, 0",
+        "10, 10, 12",   
+        "6, 10, 12",   
+        "5, 10, 13",    
+        "0, 10, 0",    
+        "5, 49, 50"     
+
     })
     void testBackstagePassesEvolution(int sellIn, int quality, int expectedQuality) {
         Item[] items = new Item[] { new Item("Backstage passes to a TAFKAL80ETC concert", sellIn, quality) };
         GildedRose app = new GildedRose(items);
         app.updateQuality();
-        assertEquals(app.items[0].quality, expectedQuality);
+        assertEquals(expectedQuality, app.items[0].quality);
     }
 }
