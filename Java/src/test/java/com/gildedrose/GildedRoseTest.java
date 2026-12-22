@@ -1,6 +1,8 @@
 package com.gildedrose;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -54,5 +56,19 @@ class GildedRoseTest {
         assertEquals(items[0].quality, 10);
         assertEquals(items[0].sellIn,0);
     }
-    
+
+
+    @ParameterizedTest
+    @DisplayName("Backstage Passes evolution when change paramethers")
+    @CsvSource({
+        "11, 10, 11",
+        "4, 10, 13",
+        "-1, 10, 0"
+    })
+    void testBackstagePassesEvolution(int sellIn, int quality, int expectedQuality) {
+        Item[] items = new Item[] { new Item("Backstage passes to a TAFKAL80ETC concert", sellIn, quality) };
+        GildedRose app = new GildedRose(items);
+        app.updateQuality();
+        assertEquals(app.items[0].quality, expectedQuality);
+    }
 }
