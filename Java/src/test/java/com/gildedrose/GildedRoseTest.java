@@ -77,4 +77,30 @@ class GildedRoseTest {
         app.updateQuality();
         assertEquals(expectedQuality, app.items[0].quality);
     }
+
+    @ParameterizedTest
+    @CsvSource({
+        "foo, 5, 10, 4, 9",
+        "foo, 0, 10, -1, 8",
+        "Aged Brie, 0, 10, -1, 12",
+    })
+    void testSellInEQuality(String name, int sellIn, int quality, int expectedSellIn, int expectedQuality) {
+        Item item = new Item(name, sellIn, quality);
+        new GildedRose(new Item[] { item }).updateQuality();
+        assertEquals(expectedSellIn, item.sellIn);
+        assertEquals(expectedQuality, item.quality);
+    }
+   
+    @ParameterizedTest
+    @DisplayName("Conjured passes two times of quality")
+    @CsvSource({
+        "10, 10 , 8",
+        "-1, 10, 6"
+    })
+    void testConjurasEnvolve(int sellIn, int quality,int expectedQuality) {
+        Item[] items = new Item[] { new Item("Conjured Mana Cake", sellIn, quality) };
+        GildedRose app = new GildedRose(items);
+        app.updateQuality();
+        assertEquals(expectedQuality, items[0].quality);
+    }
 }
